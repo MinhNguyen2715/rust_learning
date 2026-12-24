@@ -5,10 +5,12 @@ fn main() {
     // Đọc ghi file txt (đường dẫn và nội dung có tiếng việt) sử dụng win API.
     // Ví dụ: Ghi chữ "Xin chào thế giới" vào file txt, đọc ra và hiển thị lên console.
 
-    let file_path = w!("đầu_vào.txt");
+    let file_path = w!("đầu_vào.txt"); // sử dụng PathBuf
     let content = "Xin chào thế giới";
     let bytes = content.as_bytes();
     let mut bytes_written = 0u32;
+
+    // pathbuf.as_os_str.econde_wide().chain(0).collect::Vec<u16>
 
     unsafe {
         // Write
