@@ -13,7 +13,7 @@ use winreg::enums::*;
 use winreg::RegKey;
 
 fn main() {
-    println!("---REGISTER OPERATION---");
+    println!("-------REGISTER OPERATION-------");
     let mut input = String::new();
 
     loop{
@@ -24,7 +24,8 @@ fn main() {
         println!("4: Create a registry subkey");
         println!("5: Delete a registry subkey");
         println!("6: Enumerate a registry subkey");
-        
+        println!("--------------------------------");
+
         let choice = match read_input(&mut input) {
             Ok(c) => c,
             Err(e) => {
@@ -76,6 +77,9 @@ fn handle_choice(choice: &str) -> Result<()> {
     }
     Ok(())
 }
+
+// HKEY_CURRENT_USER\Software\RustTest
+
 
 fn read_value() -> Result<()>{
     println!("Enter registry path:");
@@ -188,7 +192,6 @@ fn delete_value() -> Result<()>{
     Ok(())
 }
 
-// HKEY_CURRENT_USER\Software\RustTest
 fn create_subkey() -> Result<()>{
     println!("Enter registry path:");
     let path = get_path()?;
@@ -221,7 +224,7 @@ fn delete_subkey() -> Result<()>{
         }
 
     let mut input = String::new();
-    print!("Delete subkey and ALL its children? (y/n): ");
+    print!("Delete subkey and its children? (y/n): ");
     stdout().flush()?;
     let confirm = read_input(&mut input)?;
 

@@ -18,5 +18,4 @@ pub enum RegError {
     InvalidInput(String),
 }
 
-// Optional: shorthand alias so you can write `Result<()>` instead of `Result<(), AppError>`
 pub type Result<T> = std::result::Result<T, RegError>;
